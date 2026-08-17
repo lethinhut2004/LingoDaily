@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LingoDaily - Dashboard</title>
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="dashboard.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+<div class="logo-area"><div class="logo-avatar">👧🏻</div><div><div class="logo-name">LingoDaily</div><div class="logo-sub">中文 · English</div></div></div>
+<nav class="menu">
+<a class="menu-item active"><span class="menu-icon">⌂</span><span>Trang chủ</span></a>
+<a class="menu-item" href="vocab.html"><span class="menu-icon">📕</span><span>Từ vựng</span></a>
+<a class="menu-item nav-soon" href="#"><span class="menu-icon">📗</span><span>Ngữ pháp</span></a>
+<a class="menu-item nav-soon" href="#"><span class="menu-icon">🎧</span><span>Luyện nghe</span></a>
+<a class="menu-item nav-soon" href="#"><span class="menu-icon">🎙</span><span>Luyện nói</span></a>
+<a class="menu-item nav-soon" href="#"><span class="menu-icon">📖</span><span>Đọc hiểu</span></a>
+<a class="menu-item nav-soon" href="#"><span class="menu-icon">✏️</span><span>Viết</span></a>
+<a class="menu-item nav-soon" href="#"><span class="menu-icon">📋</span><span>Bài kiểm tra</span></a>
+<a class="menu-item nav-soon" href="#"><span class="menu-icon">🏮</span><span>HSK</span></a>
+<a class="menu-item nav-soon" href="#"><span class="menu-icon toeic-icon">TOEIC</span><span>TOEIC</span></a>
+<a class="menu-item nav-soon" href="#"><span class="menu-icon">♧</span><span>Cộng đồng</span></a>
+<a class="menu-item nav-soon" href="#"><span class="menu-icon">🏆</span><span>Thành tích</span></a>
+<a class="menu-item nav-soon" href="#"><span class="menu-icon">⚙</span><span>Cài đặt</span></a>
+</nav>
+<div class="cat-area"><div class="cat-bubble">Hôm nay<br>bạn muốn học gì<br>nào? (｡•ᴗ•｡)♡</div><div class="cat">🐈</div><div class="flowers">🌸 🌸</div></div>
+</aside>
+
+<main class="main">
+<header class="topbar">
+<div class="search-box"><span>⌕</span><input type="text" placeholder="Tìm từ vựng, bài học, chủ đề..."><span>⌕</span></div>
+<div class="top-actions">
+<div class="stat"><span class="fire">🔥</span><div><strong id="streakValue">0</strong><small>Ngày streak</small></div></div>
+<div class="stat"><span class="coin">⭐</span><div><strong id="pointsValue">0</strong><small>Điểm</small></div></div>
+<a class="notification" href="quests.html">🔔</a>
+<div class="profile" id="profileButton"><div class="profile-avatar" id="profileAvatar">👦🏻</div><span class="arrow">⌄</span></div>
+</div>
+</header>
+
+<div class="profile-menu" id="profileMenu"><div class="profile-menu-name" id="profileMenuName">Tài khoản</div><button id="logoutButton">🚪 Đăng xuất</button></div>
+
+<div class="content">
+<section class="hero">
+<div class="hero-content">
+<h1>Chào mừng trở lại, <span id="welcomeName">bạn!</span> 🌸</h1>
+<p>Học mỗi ngày – Tiến bộ mỗi ngày!</p>
+<div class="language-buttons"><button class="btn chinese">🇨🇳 &nbsp; Học tiếng Trung</button><button class="btn english">🇬🇧 &nbsp; Học tiếng Anh</button></div>
+</div>
+<div class="hero-character">👧🏻</div>
+<div class="speech"><strong>加油！你一定可以的！</strong><br><span>Jiāyóu! Nǐ yídìng<br>kěyǐ de!</span><br><small>Cố lên! Bạn nhất định<br>làm được!</small></div>
+</section>
+
+<div class="dashboard-grid">
+<div class="left-column">
+<section class="card today">
+<h2>⭐ &nbsp; Học hôm nay</h2>
+<div class="learning-cards">
+<div class="learning-card vocab"><h3>Từ vựng mới</h3><div class="big-icon">📕</div><div class="number">20</div><div class="label">từ mới</div><div class="progress-text">10 / 20 từ</div><div class="progress"><div style="width:50%"></div></div><button>Học ngay</button></div>
+<div class="learning-card grammar"><h3>Ngữ pháp</h3><div class="big-icon">🟩</div><div class="grammar-title">Câu phủ định<br>trong tiếng Trung</div><div class="progress-text">2 / 5 bài</div><div class="progress"><div style="width:40%"></div></div><button>Tiếp tục</button></div>
+<div class="learning-card listening"><h3>Luyện nghe</h3><div class="big-icon">🎧</div><div class="progress-text">3 / 10 bài</div><div class="progress"><div style="width:30%"></div></div><button>Luyện nghe</button></div>
+<div class="learning-card test"><h3>Bài kiểm tra</h3><div class="big-icon">📄</div><div class="test-name">TOEIC Mini Test 1</div><div class="progress"><div style="width:55%"></div></div><button>Làm bài</button></div>
+</div>
+</section>
+
+<section class="card topics"><h2>🌸 &nbsp; Chủ đề nổi bật</h2><div class="topic-list">
+<div class="topic"><div class="topic-image city">🏮</div><strong>Cuộc sống<br>hàng ngày</strong><span>32 bài học</span></div>
+<div class="topic"><div class="topic-image travel">⛩️</div><strong>Du lịch</strong><span>28 bài học</span></div>
+<div class="topic"><div class="topic-image work">☕</div><strong>Công việc</strong><span>25 bài học</span></div>
+<div class="topic"><div class="topic-image love">💕</div><strong>Tình yêu</strong><span>18 bài học</span></div>
+<button class="topic-next">›</button>
+</div></section>
+
+<section class="card recommendations"><h2>💗 &nbsp; Gợi ý cho bạn</h2><div class="tabs">
+<button class="selected">Tất cả</button><button>Từ vựng</button><button>Ngữ pháp</button><button>Nghe</button><button>Đọc</button><button>TOEIC</button><button>HSK</button><button>Xem tất cả ›</button>
+</div></section>
+</div>
+
+<aside class="right-column">
+<section class="card achievements"><h2>🏆 &nbsp; Thành tích của bạn</h2>
+<div class="achievement"><div class="achievement-icon purple">🏮</div><div class="achievement-info"><div class="achievement-title">HSK 5 <span>62%</span></div><div class="progress"><div style="width:62%"></div></div></div></div>
+<div class="achievement"><div class="achievement-icon blue">TOEIC</div><div class="achievement-info"><div class="achievement-title">TOEIC <span>55%</span></div><small>800 mục tiêu</small><div class="progress"><div style="width:55%"></div></div></div></div>
+<div class="streak-title">Ngày streak <span id="streakLabel">0 ngày</span></div>
+<div class="streak-days"><div><span>🔥</span><small>8</small></div><div><span>🔥</span><small>9</small></div><div><span>🔥</span><small>10</small></div><div><span>🔥</span><small>11</small></div><div class="current"><span>🔥</span><small id="streakDay">0</small></div></div>
+</section>
+<section class="card timer-card"><div class="timer-content"><p>Học 15 phút mỗi ngày<br>kiến thức sẽ ở lại với bạn!</p><div class="timer">15:00</div><button id="timerButton">Bắt đầu</button></div><div class="timer-character">👦🏻</div></section>
+</aside>
+</div>
+</div>
+</main>
+</div>
+<script src="script.js"></script>
+</body>
+</html>

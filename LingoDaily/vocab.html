@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LingoDaily - Từ vựng HSK 1</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="vocab.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+<div class="logo-area"><div class="logo-avatar">👧🏻</div><div><div class="logo-name">LingoDaily</div><div class="logo-sub">中文 · English</div></div></div>
+<nav class="menu">
+<a class="menu-item" href="index.html"><span class="menu-icon">⌂</span><span>Trang chủ</span></a>
+<a class="menu-item active" href="vocab.html"><span class="menu-icon">📕</span><span>Từ vựng</span></a>
+<a class="menu-item" href="grammar.html"><span class="menu-icon">📗</span><span>Ngữ pháp</span></a>
+<a class="menu-item" href="listening.html"><span class="menu-icon">🎧</span><span>Luyện nghe</span></a>
+<a class="menu-item" href="speaking.html"><span class="menu-icon">🎙</span><span>Luyện nói</span></a>
+<a class="menu-item" href="reading.html"><span class="menu-icon">📖</span><span>Đọc hiểu</span></a>
+<a class="menu-item" href="writing.html"><span class="menu-icon">✏️</span><span>Viết</span></a>
+<a class="menu-item"><span class="menu-icon">📋</span><span>Bài kiểm tra</span></a>
+<a class="menu-item"><span class="menu-icon">🏮</span><span>HSK</span></a>
+<a class="menu-item"><span class="menu-icon toeic-icon">TOEIC</span><span>TOEIC</span></a>
+<a class="menu-item"><span class="menu-icon">♧</span><span>Cộng đồng</span></a>
+<a class="menu-item" href="achievements.html"><span class="menu-icon">🏆</span><span>Thành tích</span></a><a class="menu-item" href="quests.html"><span class="menu-icon">🎯</span><span>Nhiệm vụ hôm nay</span></a>
+<a class="menu-item" href="profile.html"><span class="menu-icon">👤</span><span>Hồ sơ</span></a>
+</nav>
+<div class="cat-area"><div class="cat-bubble">Học một chút<br>mỗi ngày nhé<br>(｡•ᴗ•｡)♡</div><div class="cat">🐈</div><div class="flowers">🌸 🌸</div></div>
+</aside>
+<main class="main">
+<header class="topbar">
+<div class="search-box"><span>⌕</span><input id="globalSearch" type="text" placeholder="Tìm từ vựng..."><span>⌕</span></div>
+<div class="top-actions">
+<div class="stat"><span class="fire">🔥</span><div><strong id="streakValue">0</strong><small>Ngày streak</small></div></div>
+<div class="stat"><span class="coin">⭐</span><div><strong id="pointsValue">0</strong><small>Điểm</small></div></div>
+<a class="notification" href="quests.html">🔔</a>
+<div class="profile" id="profileButton"><div class="profile-avatar" id="profileAvatar">👦🏻</div><span class="arrow">⌄</span></div>
+</div>
+</header>
+<div class="profile-menu" id="profileMenu"><div class="profile-menu-name" id="profileMenuName">Tài khoản</div><button id="logoutButton">🚪 Đăng xuất</button></div>
+
+<div class="vocab-page">
+<div class="page-heading"><div><div class="crumb">Trang chủ / Từ vựng</div><h1>📕 Từ vựng tiếng Trung</h1><p>HSK 1 · Học từ cơ bản bằng flashcard, phát âm và trắc nghiệm.</p></div><a href="index.html" class="back-home">← Dashboard</a></div>
+
+<div class="stats-row">
+<div class="mini-stat"><span>📚</span><div><strong id="totalWords">150</strong><small>Từ HSK 1</small></div></div>
+<div class="mini-stat"><span>🧠</span><div><strong id="knownWords">0</strong><small>Đã nhớ</small></div></div>
+<div class="mini-stat"><span>⭐</span><div><strong id="vocabPoints">0</strong><small>Điểm từ vựng</small></div></div>
+<div class="mini-stat"><span>🎯</span><div><strong id="progressPercent">0%</strong><small>Tiến độ</small></div></div>
+</div>
+
+<div class="vocab-layout">
+<section class="vocab-main">
+<div class="filter-card">
+<div class="filter-line"><div class="search-vocab"><span>⌕</span><input id="vocabSearch" placeholder="Tìm chữ Hán, pinyin hoặc nghĩa..."></div>
+<div class="filter-buttons"><button class="filter active" data-hsk="1">HSK 1</button><button class="filter" data-hsk="all">Tất cả</button><button id="shuffleButton" class="shuffle">🔀 Trộn từ</button></div></div>
+<div class="topic-chips"><button class="topic active" data-topic="all">Tất cả</button><button class="topic" data-topic="basic">Cơ bản</button><button class="topic" data-topic="people">Con người</button><button class="topic" data-topic="daily">Hằng ngày</button><button class="topic" data-topic="food">Ăn uống</button></div>
+</div>
+
+<div class="flashcard" id="flashcard">
+<div class="card-top"><span id="cardIndex">1 / 150</span><span class="hsk-badge">HSK 1</span></div>
+<div class="hanzi" id="hanzi">你好</div>
+<div class="pinyin" id="pinyin">nǐ hǎo</div>
+<div class="meaning" id="meaning">xin chào</div>
+<button class="speak-button" id="speakButton">🔊 Nghe phát âm</button>
+<div class="example"><div class="example-label">Ví dụ</div><div class="example-cn" id="exampleCn">你好，我叫小美。</div><div class="example-pinyin" id="examplePinyin">Nǐ hǎo, wǒ jiào Xiǎoměi.</div><div class="example-vi" id="exampleVi">Xin chào, mình tên là Tiểu Mỹ.</div></div>
+<div class="card-actions"><button class="prev" id="prevButton">← Trước</button><button class="known" id="knownButton">✓ Đã nhớ</button><button class="next" id="nextButton">Tiếp theo →</button></div>
+</div>
+
+<div class="quiz-card">
+<div><span class="quiz-kicker">KIỂM TRA NHANH</span><h2>🎯 Bạn nhớ từ này không?</h2><p>Chọn nghĩa đúng của từ <strong id="quizWord">你好</strong>.</p></div>
+<div class="quiz-options" id="quizOptions"></div>
+<div class="quiz-result" id="quizResult"></div>
+</div>
+</section>
+
+<aside class="vocab-side">
+<div class="side-card progress-card"><h3>🌸 Tiến độ HSK 1</h3><div class="ring" id="progressRing"><div><strong id="ringPercent">0%</strong><small>đã nhớ</small></div></div><p><strong id="knownSide">0</strong> / 150 từ đã nhớ</p><div class="side-progress"><div id="sideProgressBar"></div></div></div>
+<div class="side-card tips"><h3>💡 Mẹo học hôm nay</h3><ul><li>Đọc từ thành tiếng 2–3 lần.</li><li>Tự đặt một câu ngắn.</li><li>Ôn lại từ đã nhớ trước khi học từ mới.</li></ul></div>
+<div class="side-card shortcut"><h3>⌨️ Phím tắt</h3><p><kbd>←</kbd> từ trước</p><p><kbd>→</kbd> từ tiếp theo</p><p><kbd>Space</kbd> nghe phát âm</p></div>
+</aside>
+</div>
+</div>
+</main>
+</div>
+<script src="vocab.js"></script>
+</body>
+</html>

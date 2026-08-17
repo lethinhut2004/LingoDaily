@@ -1,0 +1,15 @@
+const user=(()=>{try{return JSON.parse(localStorage.getItem("lingodaily_current_user")||"null")}catch{return null}})();if(!user)location.href="login.html";
+const get=k=>Number(localStorage.getItem(k)||0);
+const xp=get("lingodaily_listen_points")+get("lingodaily_speaking_points")+get("lingodaily_reading_points")+get("lingodaily_writing_points")+get("lingodaily_test_points")+Number(user.points||0);
+const levels=[["Người mới học",0],["Khởi động",100],["Học viên chăm chỉ",250],["Người học tiến bộ",500],["Chinh phục HSK",900],["Bậc thầy ngôn ngữ",1500]];
+let level=1;for(let i=levels.length-1;i>=0;i--)if(xp>=levels[i][1]){level=i+1;break}
+let base=levels[level-1][1],next=levels[level] ? levels[level][1] : base+500, pct=Math.min(100,Math.round((xp-base)/(next-base)*100));
+document.getElementById("streak").textContent=user.streak||0;document.getElementById("avatar").textContent=user.avatar||"👦🏻";document.getElementById("points").textContent=xp;
+document.getElementById("levelBadge").textContent="LV "+level;document.getElementById("levelName").textContent=levels[level-1][0];document.getElementById("xpBar").style.width=pct+"%";document.getElementById("xpNow").textContent=xp-base;document.getElementById("xpNext").textContent=next-base;document.getElementById("heroXP").textContent=xp;document.getElementById("streakBig").textContent=user.streak||0;
+let lessons=get("lingodaily_writing_done_count")+get("lingodaily_reading_done_count")+get("lingodaily_speaking_done_count")+get("lingodaily_listening_done_count");document.getElementById("lessons").textContent=lessons;
+let tests=get("lingodaily_test_attempts");document.getElementById("tests").textContent=tests;
+const badges=[
+["🌱","Bắt đầu","Hoàn thành bài đầu tiên",lessons>=1],["🔥","3 ngày","Streak từ 3 ngày",Number(user.streak||0)>=3],["🔥","7 ngày","Streak từ 7 ngày",Number(user.streak||0)>=7],["⭐","100 XP","Đạt 100 XP",xp>=100],["🏆","500 XP","Đạt 500 XP",xp>=500],["📝","Người viết","Hoàn thành 4 bài viết",get("lingodaily_writing_done_count")>=4],["📖","Độc giả","Hoàn thành 4 bài đọc",get("lingodaily_reading_done_count")>=4],["🎯","Vượt qua","Vượt qua một bài kiểm tra",get("lingodaily_test_passes")>=1]];
+let unlocked=badges.filter(x=>x[3]).length;document.getElementById("unlocked").textContent=unlocked;document.getElementById("badgeCount").textContent=unlocked+"/"+badges.length+" đã mở";
+document.getElementById("badgeGrid").innerHTML=badges.map(x=>`<div class="badge ${x[3]?"unlocked":""}"><div class="icon">${x[0]}</div><b>${x[1]}</b><small>${x[2]}</small></div>`).join("");
+document.getElementById("history").innerHTML=`<div class="history-item"><div class="history-icon">⭐</div><div><b>${xp} XP tích lũy</b><small>Điểm từ các hoạt động học tập</small></div></div><div class="history-item"><div class="history-icon">🔥</div><div><b>${user.streak||0} ngày streak</b><small>Tiếp tục học mỗi ngày để giữ chuỗi</small></div></div><div class="history-item"><div class="history-icon">📚</div><div><b>${lessons} bài đã hoàn thành</b><small>Đọc, nghe, nói và viết</small></div></div>`;

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>LingoDaily - Ngữ pháp</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="grammar.css">
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+<div class="logo-area"><div class="logo-avatar">👧🏻</div><div><div class="logo-name">LingoDaily</div><div class="logo-sub">中文 · English</div></div></div>
+<nav class="menu">
+<a class="menu-item" href="index.html"><span class="menu-icon">⌂</span><span>Trang chủ</span></a>
+<a class="menu-item" href="vocab.html"><span class="menu-icon">📕</span><span>Từ vựng</span></a>
+<a class="menu-item active" href="grammar.html"><span class="menu-icon">📗</span><span>Ngữ pháp</span></a>
+<a class="menu-item" href="listening.html"><span class="menu-icon">🎧</span><span>Luyện nghe</span></a>
+<a class="menu-item" href="speaking.html"><span class="menu-icon">🎙</span><span>Luyện nói</span></a>
+<a class="menu-item" href="reading.html"><span class="menu-icon">📖</span><span>Đọc hiểu</span></a>
+<a class="menu-item" href="writing.html"><span class="menu-icon">✏️</span><span>Viết</span></a>
+<a class="menu-item"><span class="menu-icon">📋</span><span>Bài kiểm tra</span></a>
+<a class="menu-item"><span class="menu-icon">🏮</span><span>HSK</span></a>
+<a class="menu-item"><span class="menu-icon toeic-icon">TOEIC</span><span>TOEIC</span></a>
+<a class="menu-item"><span class="menu-icon">♧</span><span>Cộng đồng</span></a>
+<a class="menu-item" href="achievements.html"><span class="menu-icon">🏆</span><span>Thành tích</span></a><a class="menu-item" href="quests.html"><span class="menu-icon">🎯</span><span>Nhiệm vụ hôm nay</span></a>
+<a class="menu-item" href="profile.html"><span class="menu-icon">👤</span><span>Hồ sơ</span></a>
+</nav>
+<div class="cat-area"><div class="cat-bubble">Mỗi ngày một<br>cấu trúc nhé<br>(｡•ᴗ•｡)♡</div><div class="cat">🐈</div><div class="flowers">🌸 🌸</div></div>
+</aside>
+<main class="main">
+<header class="topbar">
+<div class="search-box"><span>⌕</span><input id="search" placeholder="Tìm cấu trúc ngữ pháp..."><span>⌕</span></div>
+<div class="top-actions">
+<div class="stat"><span class="fire">🔥</span><div><strong id="streak">0</strong><small>Ngày streak</small></div></div>
+<div class="stat"><span class="coin">⭐</span><div><strong id="points">0</strong><small>Điểm</small></div></div>
+<a class="notification" href="quests.html">🔔</a>
+<div class="profile" id="profile"><div class="profile-avatar" id="avatar">👦🏻</div><span class="arrow">⌄</span></div>
+</div>
+</header>
+<div class="profile-menu" id="profileMenu"><div class="profile-menu-name" id="profileName">Tài khoản</div><button id="logout">🚪 Đăng xuất</button></div>
+
+<div class="grammar-page">
+<div class="heading"><div><div class="crumb">Trang chủ / Ngữ pháp</div><h1>📗 Ngữ pháp tiếng Trung</h1><p>Học cấu trúc → xem ví dụ → làm bài tập → lưu tiến độ.</p></div><a href="index.html" class="back">← Dashboard</a></div>
+
+<div class="summary">
+<div><span>📚</span><strong id="lessonCount">20</strong><small>Bài học</small></div>
+<div><span>✅</span><strong id="doneCount">0</strong><small>Đã hoàn thành</small></div>
+<div><span>⭐</span><strong id="grammarPoints">0</strong><small>Điểm ngữ pháp</small></div>
+<div><span>🎯</span><strong id="donePct">0%</strong><small>Tiến độ</small></div>
+</div>
+
+<div class="grammar-grid">
+<section>
+<div class="lesson-filter">
+<div class="search"><span>⌕</span><input id="lessonSearch" placeholder="Tìm cấu trúc hoặc nội dung..."></div>
+<div class="levels"><button class="level active">HSK 1–2</button><button class="level">HSK 3</button><button class="level">HSK 4–5</button></div>
+</div>
+<div id="lessonList"></div>
+</section>
+
+<aside>
+<div class="study-card">
+<div class="small-title">BÀI ĐANG HỌC</div>
+<h2 id="sidePattern">是……的</h2>
+<p id="sideExplain">Dùng để nhấn mạnh thông tin trong một hành động đã xảy ra.</p>
+<button id="sideLearn">Học bài này →</button>
+</div>
+<div class="tip-card"><h3>💡 Mẹo học</h3><p>Đừng chỉ đọc công thức. Hãy tự đặt ít nhất 1 câu của riêng bạn sau mỗi bài.</p></div>
+<div class="shortcut"><h3>⌨️ Phím tắt</h3><p><kbd>↑</kbd><kbd>↓</kbd> chuyển bài</p><p><kbd>Space</kbd> nghe ví dụ</p></div>
+</aside>
+</div>
+</div>
+</main>
+</div>
+<script src="grammar.js"></script>
+</body>
+</html>
